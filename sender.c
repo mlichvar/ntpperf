@@ -147,8 +147,10 @@ static int make_packet(struct sender_request *request, struct sender_config *con
 	/* IP header */
 	memcpy(buf, "\x45\x00\x00\x00\xd7\xe9\x40\x00\x40\x11", 10);
 	*(uint16_t *)(buf + 2) = htons(20 + 8 + data_len);
-	*(uint32_t *)(buf + 12) = htonl(request->src_address);
-	*(uint32_t *)(buf + 16) = htonl(config->dst_address);
+	*(uint16_t *)(buf + 12) = htons(request->src_address >> 16);
+	*(uint16_t *)(buf + 14) = htons(request->src_address);
+	*(uint16_t *)(buf + 16) = htons(config->dst_address >> 16);
+	*(uint16_t *)(buf + 18) = htons(config->dst_address);
 
 	for (i = 0; i < 10; i++)
 		sum += ((uint16_t *)buf)[i];
